@@ -18,6 +18,9 @@ body {
 .card{
     position: relative;
     isolation: isolate;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
     width: 150%;
     min-height: 550px;
     height: 550px;
@@ -26,6 +29,42 @@ body {
     border-radius: 20px;
 }
 
+.left-content{
+    width: 50%;
+    padding: 30px;
+    box-sizing: border-box;
+    transform: translateX(-90px) translateY(-210px);
+}
+.left-content h3{
+    font-size: 24px;
+    font-weight: 30px;
+    color: #0c3c4b;
+}
+
+
+
+.right-content {
+    width: 50%;
+    padding: 30px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+}
+.right-content h3{
+    color: rgb(254, 254, 255);
+    font-size: 23px;
+}
+.right-content p{
+    color: #708383;
+    font-size: 14px;
+}
+
+
 .card::after{
     content: "";
     position: absolute;
@@ -33,7 +72,7 @@ body {
     right: 0;
     width: 50%;
     height: 100%;
-    background: #0c323d;
+    background: #0c3c4b;
     border-radius: 0px 20px 20px 100px;
 
     z-index: -1;
