@@ -127,3 +127,48 @@ body {
     width: 50%;
     min-width: 0;
 }
+
+
+
+.radio-option {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+
+    padding: 13px;
+    border: 1px solid #9ab8c0;
+    border-radius: 5px;
+
+    color: #253f45;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer ;
+}
+
+.radio-option input{
+    accent-color: #d5df35;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+
+
+.calculate-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 14px 25px;
+    border: none;
+    border-radius: 30px;
+
+    background-color: #d5df35;
+    color: #263f45;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
