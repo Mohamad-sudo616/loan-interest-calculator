@@ -13,7 +13,19 @@ calculateButton.addEventListener("click", function() {
     console.log(years);
     console.log(rate);
 
+    const monthlyRate = rate / 100 / 12;
+    const numberOfPayments = years * 12;
 
+    const monthlyPayment = amount *
+    (monthlyRate * Math.pow(1 + monthlyRate, numberOfPayments)) /
+    (Math.pow(1+ monthlyRate, numberOfPayments)-1);
 
+    console.log("monthly payment:", monthlyPayment);
+
+    
+
+    const totalRepayment = monthlyPayment * numberOfPayments;
+
+    console.log("Total repayment:", totalRepayment)
     
 });
