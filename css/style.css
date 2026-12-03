@@ -20,7 +20,7 @@ body {
     isolation: isolate;
     display: flex;
     flex-direction: row;
-    align-items: center;
+    align-items: stretch;
     width: 150%;
     min-height: 550px;
     height: 550px;
@@ -33,12 +33,12 @@ body {
     width: 50%;
     padding: 30px;
     box-sizing: border-box;
-    transform: translateX(-90px) translateY(-210px);
 }
 .left-content h3{
     font-size: 24px;
     font-weight: 40px;
     color: #0c3c4b;
+    margin-bottom: 7px;
 }
 
 
@@ -91,6 +91,32 @@ body {
     font-size: 14px;
 }
 
+.form-group-1{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 7px;
+}
+
+.form-group-1 label {
+    color: #708383;
+    font-size: 14px;
+}
+
+
+
+.form-group-2{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 23px;
+}
+
+.form-group-2 label {
+    color: #708383;
+    font-size: 14px;
+}
+
 
 .input-box{
     display: flex;
@@ -121,6 +147,7 @@ body {
 .form-row{
     display: flex;
     gap: 15px;
+    margin-top: 20px;
 }
 
 .form-row .form-group{
@@ -171,4 +198,18 @@ body {
     font-weight: bold;
 
     cursor: pointer;
+    margin-top: 30px;
+}
+
+
+
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.results-state {
+    display: none;
 }
