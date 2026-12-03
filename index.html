@@ -17,14 +17,14 @@
             <div class="left-content">
                 <h3>Mortgaga Calculator</h3>
 
-                <div class="form-group">
+                <div class="form-group-1">
 
                     <label>Mortaga Amount</label>
 
 
                     <div class="input-box">
                         <span>£</span>
-                        <input type="number" placeholder="300000">
+                        <input type="number" id="mortgage-amount" placeholder="300000">
                     </div>
 
 
@@ -37,7 +37,7 @@
                         <label>Mortaga Term</label>
     
                         <div class="input-box">
-                            <input type="number" placeholder="25">
+                            <input type="number" id="mortgage-term" placeholder="25">
                             <span>years</span>
                         </div>
                     </div>
@@ -47,7 +47,7 @@
                         <label>Interest Rate</label>
     
                         <div class="input-box">
-                            <input type="number" placeholder="5.25">
+                            <input type="number" id="interest-rate" placeholder="5.25">
                             <span>%</span>
                         </div>
                     </div>
@@ -55,7 +55,7 @@
 
 
 
-            <div class="form-group">
+            <div class="form-group-2">
 
                 <label> Mrtaga Type</label>
             <label class="radio-option">
@@ -73,7 +73,7 @@
 
             </div>
 
-<button type="button" class="calculate-button">
+<button type="button" class="calculate-button" id="calculate-button">
     Calculate Repayments
 </button>
 
@@ -83,13 +83,40 @@
 
 
 
-            <div class="right-content">
+<div class="right-content">
 
-                <img src="illustration-empty.svg" alt="">
-                <h3>Result Shown Here</h3>
-                <p>complete the forn and click "calculate repayments" to<br>see what you monthly repayemnts would be</p>
+    <!-- This is visible when the page loads -->
+    <div class="empty-state">
+        <img src="illustration-empty.svg" alt="">
+        <h3>Result Shown Here</h3>
+        <p>
+            Complete the form and click "Calculate Repayments"
+            to see what your monthly repayments would be.
+        </p>
+    </div>
 
-            </div>
+    <!-- This will appear after clicking Calculate -->
+    <div class="results-state">
+        <h3>Your results</h3>
+
+        <p>
+            Your results are shown below based on the information
+            you provided. To adjust the results, edit the form and
+            click "calculate repayments" again.
+        </p>
+
+        <div class="result-box">
+            <p>Your monthly repayments</p>
+            <h2 id="monthly-result">£0.00</h2>
+
+            <hr>
+
+            <p>Total you'll repay over the term</p>
+            <h3 id="total-result">£0.00</h3>
+        </div>
+    </div>
+
+</div>
 
         </div>
 
