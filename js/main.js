@@ -13,25 +13,37 @@ calculateButton.addEventListener("click", function() {
     const years = Number(mortgageTerm.value);
     const rate = Number(interestRate.value);
 
+const mortgageType = document.querySelector(
+    'input[name="mortgageType"]:checked'
+).value;
+
+console.log(mortgageType);
+
     console.log(amount);
     console.log(years);
     console.log(rate);
 
+  let monthlyPayment;
+let totalRepayment;
+
+if (mortgageType === "repayment") {
+
     const monthlyRate = rate / 100 / 12;
     const numberOfPayments = years * 12;
 
-    const monthlyPayment = amount *
-    (monthlyRate * Math.pow(1 + monthlyRate, numberOfPayments)) /
-    (Math.pow(1+ monthlyRate, numberOfPayments)-1);
+    monthlyPayment = amount *
+        (monthlyRate * Math.pow(1 + monthlyRate, numberOfPayments)) /
+        (Math.pow(1 + monthlyRate, numberOfPayments) - 1);
 
-    console.log("monthly payment:", monthlyPayment);
+    totalRepayment = monthlyPayment * numberOfPayments;
 
+} else {
 
+    monthlyPayment = amount * (rate / 100 / 12);
 
-    const totalRepayment = monthlyPayment * numberOfPayments;
+    totalRepayment = monthlyPayment * years * 12;
 
-    console.log("Total repayment:", totalRepayment)
-
+}
 
     monthlyResult.textContent = "£" + monthlyPayment.toFixed(2);
 
