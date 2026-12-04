@@ -22,8 +22,8 @@ body {
     flex-direction: row;
     align-items: stretch;
     width: 150%;
-    min-height: 550px;
-    height: 550px;
+    min-height: 530px;
+    height: 530px;
     padding-bottom: 30px;
     background: white;
     border-radius: 20px;
@@ -41,7 +41,6 @@ body {
     color: #0c3c4b;
     margin-bottom: 17px;
 }
-
 
 
 
@@ -66,6 +65,60 @@ body {
     font-size: 14px;
 }
 
+
+.results-state {
+    display: none;
+    width: 100%;
+    text-align: left;
+}
+
+.results-state h3 {
+    color: white;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.results-state > p {
+    color: #a9bdc4;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.result-card {
+    width: 100%;
+    box-sizing: border-box;
+    background: #0a2935;
+    padding: 22px;
+    border-radius: 8px;
+    border-top: 4px solid #d5df35;
+    margin-top: 60px;
+}
+
+.monthly-payment p,
+.total-payment p {
+    color: #a9bdc4;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.monthly-payment h2 {
+    color: #d5df35;
+    font-size: 36px;
+    margin: 0;
+}
+
+.result-card hr {
+    border: none;
+    border-top: 1px solid #29434d;
+    margin: 25px 0;
+}
+
+.total-payment h3 {
+    color: white;
+    font-size: 20px;
+    margin: 0;
+}
 
 .card::after{
     content: "";
@@ -209,6 +262,9 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
+    width: 100%;
+    text-align: center;
 }
 
 .results-state {
@@ -252,4 +308,83 @@ body {
 .clear-button:hover {
     color: #0c3c4b;
     text-decoration: underline;
+}
+
+
+.results-state {
+    display: none;
+    width: 100%;
+    text-align: left;
+    margin-bottom: 40px;
+}
+
+
+
+
+
+
+/* Mobile Responsive */
+@media screen and (max-width: 600px) {
+
+    body {
+        display: block;
+        min-height: 100vh;
+        padding: 0;
+        margin: 0;
+    }
+
+    .desktop-layout {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .card {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        padding-bottom: 0;
+
+        flex-direction: column;
+        border-radius: 0;
+    }
+
+    .left-content {
+        width: 100%;
+        padding: 30px 20px;
+    }
+
+    .right-content {
+        width: 100%;
+        padding: 30px 20px;
+        background: #0c3c4b;
+
+        align-items: stretch;
+        justify-content: flex-start;
+        text-align: left;
+    }
+
+    .card::after {
+        display: none;
+    }
+
+    .empty-state {
+        align-items: center;
+        text-align: center;
+    }
+
+    .results-state {
+        width: 100%;
+    }
+
+    .result-card {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .monthly-payment h2 {
+        font-size: 32px;
+        overflow-wrap: anywhere;
+    }
+
 }
