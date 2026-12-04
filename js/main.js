@@ -29,6 +29,19 @@ function clearError(input, errorElement) {
     input.parentElement.classList.remove("invalid");
 }
 
+
+mortgageAmount.addEventListener("input", function() {
+    allowNumbersOnly(mortgageAmount);
+});
+
+mortgageTerm.addEventListener("input", function() {
+    allowWholeNumbers(mortgageTerm);
+});
+
+interestRate.addEventListener("input", function() {
+    allowDecimal(interestRate);
+});
+
 // Validate amount
 function validateAmount() {
     const value = mortgageAmount.value.trim();
@@ -222,3 +235,19 @@ clearButton.addEventListener("click", function() {
     resultsState.style.display = "none";
 
 });
+
+
+
+
+
+
+// Allow only whole numbers in mortgage amount
+function allowNumbersOnly(input) {
+    input.value = input.value.replace(/[^0-9]/g, "");
+}
+
+// Allow only whole numbers in mortgage term
+function allowWholeNumbers(input) {
+    input.value = input.value.replace(/[^0-9]/g, "");
+}
+
