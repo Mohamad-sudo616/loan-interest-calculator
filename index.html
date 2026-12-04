@@ -15,8 +15,13 @@
         <div class="card">
             
             <div class="left-content">
-                <h3>Mortgaga Calculator</h3>
+<div class="header-row">
+    <h3>Mortgage Calculator</h3>
 
+    <button type="button" id="clear-button" class="clear-button">
+        Clear All
+    </button>
+</div>
                 <div class="form-group-1">
 
                     <label>Mortaga Amount</label>
@@ -26,6 +31,7 @@
                         <span>£</span>
                         <input type="number" id="mortgage-amount" placeholder="300000">
                     </div>
+                    <small class="error-message" id="amount-error"></small>
 
 
                 </div>
@@ -40,6 +46,7 @@
                             <input type="number" id="mortgage-term" placeholder="25">
                             <span>years</span>
                         </div>
+                        <small class="error-message" id="term-error"></small>
                     </div>
     
     
@@ -50,6 +57,7 @@
                             <input type="number" id="interest-rate" placeholder="5.25">
                             <span>%</span>
                         </div>
+                        <small class="error-message" id="rate-error"></small>
                     </div>
             </div>
 
@@ -70,7 +78,7 @@
                 <input type="radio" name="mortgageType" value="interest">
                 Interest Only
             </label>
-
+            <small class="error-message" id="type-error"></small>
             </div>
 
 <button type="button" class="calculate-button" id="calculate-button">
