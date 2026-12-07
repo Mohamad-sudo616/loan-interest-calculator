@@ -16,16 +16,26 @@
             
             <div class="left-content">
 <div class="header-row">
-    <h3>Mortgage Calculator</h3>
+    <h3 id="calculator-title" data-i18n="title">
+        Mortgage Calculator
+    </h3>
 
-    <button type="button" id="clear-button" class="clear-button">
-        Clear All
-    </button>
+    <div class="header-actions">
+
+        <button type="button" id="language-button" class="language-button">
+            فارسی
+        </button>
+
+        <button type="button" id="clear-button"
+                class="clear-button" data-i18n="clear">
+            Clear All
+        </button>
+
+    </div>
 </div>
                 <div class="form-group-1">
 
-                    <label>Mortaga Amount</label>
-
+<label data-i18n="amount">Mortgage Amount</label>
 
                     <div class="input-box">
                         <span>£</span>
@@ -40,18 +50,18 @@
                 <div class="form-row">
     
                     <div class="form-group">
-                        <label>Mortaga Term</label>
+                        <label data-i18n="term">Mortgage Term</label>
     
                         <div class="input-box">
                             <input type="number" id="mortgage-term" placeholder="25">
-                            <span>years</span>
+                           <span data-i18n="years">years</span>
                         </div>
                         <small class="error-message" id="term-error"></small>
                     </div>
     
     
                     <div class="form-group">
-                        <label>Interest Rate</label>
+                        <label data-i18n="rate">Interest Rate</label>
     
                         <div class="input-box">
                             <input type="number" id="interest-rate" placeholder="5.25">
@@ -65,24 +75,35 @@
 
             <div class="form-group-2">
 
-                <label> Mrtaga Type</label>
-            <label class="radio-option">
+                <label data-i18n="type">Mortgage Type</label>
+<label class="radio-option">
 
-                <input type="radio" name="mortgageType" value="repayment" checked>
-                Repayment
-            </label>
+    <input type="radio" name="mortgageType"
+           value="repayment" checked>
 
+    <span data-i18n="repayment">Repayment</span>
 
-            <label class="radio-option">
+</label>
 
-                <input type="radio" name="mortgageType" value="interest">
-                Interest Only
-            </label>
+<label class="radio-option">
+
+    <input type="radio" name="mortgageType"
+           value="interest">
+
+    <span data-i18n="interest">Interest Only</span>
+
+</label>
+
             <small class="error-message" id="type-error"></small>
             </div>
 
-<button type="button" class="calculate-button" id="calculate-button">
+<button type="button"
+        class="calculate-button"
+        id="calculate-button"
+        data-i18n="calculate">
+
     Calculate Repayments
+
 </button>
 
 
@@ -96,11 +117,12 @@
     <!-- This is visible when the page loads -->
     <div class="empty-state">
         <img src="illustration-empty.svg" alt="">
-        <h3>Result Shown Here</h3>
-        <p>
-            Complete the form and click "Calculate Repayments"
-            to see what your monthly repayments would be.
-        </p>
+<h3 data-i18n="emptyTitle">Result Shown Here</h3>
+
+<p data-i18n="emptyDescription">
+    Complete the form and click "Calculate Repayments"
+    to see what your monthly repayments would be.
+</p>
     </div>
 
     <!-- This will appear after clicking Calculate -->
@@ -117,14 +139,14 @@
     <div class="result-card">
 
         <div class="monthly-payment">
-            <p>Your monthly repayments</p>
+            <p data-i18n="monthly">Your monthly repayments</p>
             <h2 id="monthly-result">£0.00</h2>
         </div>
 
         <hr>
 
         <div class="total-payment">
-            <p>Total you'll repay over the term</p>
+            <p data-i18n="total">Total you'll repay over the term</p>
             <h3 id="total-result">£0.00</h3>
         </div>
 

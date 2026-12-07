@@ -251,3 +251,123 @@ function allowWholeNumbers(input) {
     input.value = input.value.replace(/[^0-9]/g, "");
 }
 
+
+
+
+
+
+
+
+
+
+
+// Language translations
+const translations = {
+
+    en: {
+        title: "Mortgage Calculator",
+        clear: "Clear All",
+        amount: "Mortgage Amount",
+        term: "Mortgage Term",
+        rate: "Interest Rate",
+        years: "years",
+        type: "Mortgage Type",
+        repayment: "Repayment",
+        interest: "Interest Only",
+        calculate: "Calculate Repayments",
+
+        emptyTitle: "Results Shown Here",
+        emptyDescription: 'Complete the form and click "Calculate Repayments" to see what your monthly repayments would be.',
+
+        resultsTitle: "Your results",
+        resultsDescription: 'Your results are shown below based on the information you provided. To adjust the results, edit the form and click "Calculate repayments" again.',
+
+        monthly: "Your monthly repayments",
+        total: "Total you'll repay over the term",
+
+        required: "This field is required",
+        invalidAmount: "Enter a valid amount without leading zeros",
+        maxAmount: "Maximum amount is £1,000,000",
+        invalidTerm: "Enter a valid number without leading zeros",
+        maxTerm: "Maximum term is 20 years",
+        invalidRate: "Enter a valid interest rate",
+        invalidType: "Please select a mortgage type"
+    },
+
+    fa: {
+        title: "محاسبه‌گر وام مسکن",
+        clear: "پاک کردن همه",
+        amount: "مبلغ وام مسکن",
+        term: "مدت بازپرداخت",
+        rate: "نرخ بهره",
+        years: "سال",
+        type: "نوع وام",
+        repayment: "بازپرداخت اصل و سود",
+        interest: "فقط پرداخت سود",
+        calculate: "محاسبه اقساط",
+
+        emptyTitle: "نتایج اینجا نمایش داده می‌شوند",
+        emptyDescription: "اطلاعات را وارد کنید و روی دکمه محاسبه اقساط کلیک کنید تا مبلغ اقساط ماهانه شما نمایش داده شود.",
+
+        resultsTitle: "نتایج محاسبه",
+        resultsDescription: "نتایج بر اساس اطلاعات وارد شده در زیر نمایش داده شده‌اند. برای تغییر نتایج، اطلاعات فرم را ویرایش کرده و دوباره روی محاسبه اقساط کلیک کنید.",
+
+        monthly: "مبلغ قسط ماهانه",
+        total: "مجموع مبلغ پرداختی در طول دوره",
+
+        required: "پر کردن این فیلد الزامی است",
+        invalidAmount: "لطفاً مبلغ معتبری وارد کنید",
+        maxAmount: "حداکثر مبلغ وام ۱٬۰۰۰٬۰۰۰ پوند است",
+        invalidTerm: "لطفاً مدت معتبر وارد کنید",
+        maxTerm: "حداکثر مدت وام ۲۰ سال است",
+        invalidRate: "لطفاً نرخ بهره معتبر وارد کنید",
+        invalidType: "لطفاً نوع وام را انتخاب کنید"
+    }
+
+};
+
+
+
+
+
+
+// Current language
+let currentLanguage = "en";
+
+// Language button
+const languageButton = document.getElementById("language-button");
+
+// Change language function
+function changeLanguage() {
+
+    currentLanguage = currentLanguage === "en" ? "fa" : "en";
+
+    // Get translations for selected language
+    const language = translations[currentLanguage];
+
+    // Translate HTML elements
+    document.querySelectorAll("[data-i18n]").forEach(function(element) {
+
+        const key = element.dataset.i18n;
+
+        element.textContent = language[key];
+
+    });
+
+    // Change page direction
+    document.documentElement.lang = currentLanguage;
+    document.documentElement.dir = currentLanguage === "fa" ? "rtl" : "ltr";
+
+    // Mirror the calculator
+    document.querySelector(".card").classList.toggle(
+        "rtl",
+        currentLanguage === "fa"
+    );
+
+    // Change button text
+    languageButton.textContent =
+        currentLanguage === "en" ? "فارسی" : "English";
+}
+
+// Listen for button click
+languageButton.addEventListener("click", changeLanguage);
