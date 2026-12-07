@@ -318,7 +318,94 @@ body {
     margin-bottom: 40px;
 }
 
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
 
+.language-button {
+    background: #0c3c4b;
+    color: white;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.language-button:hover {
+    background: #19576a;
+}
+
+
+
+
+
+
+/* Persian / RTL layout */
+
+.card.rtl {
+    direction: rtl;
+}
+
+.card.rtl .left-content,
+.card.rtl .right-content {
+    text-align: right;
+}
+
+.card.rtl .card::after {
+    right: auto;
+    left: 0;
+        border-radius: 20px 0 100px 20px;
+
+}
+
+
+
+
+
+
+
+/* Persian layout */
+
+.card.rtl {
+    direction: rtl;
+    flex-direction: row-reverse;
+}
+
+.card.rtl .left-content,
+.card.rtl .right-content {
+    text-align: right;
+}
+
+.card.rtl .header-row {
+    direction: rtl;
+}
+
+.card.rtl .header-actions {
+    direction: rtl;
+}
+
+.card.rtl .form-row {
+    direction: rtl;
+}
+
+.card.rtl .error-message {
+    text-align: right;
+}
+
+.card.rtl::after {
+    right: auto;
+    left: 0;
+    border-radius: 20px 0 100px 20px;
+}
+
+/* Keep numbers readable */
+.card.rtl input {
+    direction: ltr;
+    text-align: right;
+}
 
 
 /* Tablet Responsive */
