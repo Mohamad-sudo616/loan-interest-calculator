@@ -444,101 +444,92 @@ calculateButton.addEventListener("click", function() {
 });
 
 
+
 // ======================================
 // 9. LANGUAGE SWITCHING
 // ======================================
 
 function changeLanguage() {
 
-    currentLanguage = currentLanguage === "en" ? "fa" : "en";
+    const card = document.querySelector(".card");
 
-    const language = translations[currentLanguage];
+    // Start fade-out animation
+    card.classList.add("language-changing");
 
-    // Translate all HTML elements
-    document.querySelectorAll("[data-i18n]").forEach(function(element) {
+    setTimeout(() => {
 
-        const key = element.dataset.i18n;
+        currentLanguage = currentLanguage === "en" ? "fa" : "en";
 
-        element.textContent = language[key];
+        const language = translations[currentLanguage];
 
-    });
+        // Translate all HTML elements
+        document.querySelectorAll("[data-i18n]").forEach(function(element) {
+            const key = element.dataset.i18n;
+            element.textContent = language[key];
+        });
 
+        // Change page direction
+        document.documentElement.lang = currentLanguage;
+        document.documentElement.dir =
+            currentLanguage === "fa" ? "rtl" : "ltr";
 
-    // Change page direction
-    document.documentElement.lang = currentLanguage;
+        // Mirror the calculator
+        card.classList.toggle("rtl", currentLanguage === "fa");
 
-    document.documentElement.dir =
-        currentLanguage === "fa" ? "rtl" : "ltr";
+        // Change language button text
+        languageButton.textContent =
+            currentLanguage === "en" ? "فارسی" : "English";
 
+        // Change placeholders
+        if (currentLanguage === "fa") {
+            mortgageAmount.placeholder = "۳۰۰۰۰۰";
+            mortgageTerm.placeholder = "۲۵";
+            interestRate.placeholder = "۵٫۲۵";
+        } else {
+            mortgageAmount.placeholder = "300000";
+            mortgageTerm.placeholder = "25";
+            interestRate.placeholder = "5.25";
+        }
 
-    // Mirror the calculator
-    document.querySelector(".card").classList.toggle(
-        "rtl",
-        currentLanguage === "fa"
-    );
+        // Convert existing input values
+        [mortgageAmount, mortgageTerm, interestRate].forEach(function(input) {
+            const englishValue = toEnglishDigits(input.value);
 
+            input.value = currentLanguage === "fa"
+                ? toPersianDigits(englishValue)
+                : englishValue;
+        });
 
-    // Change language button text
-    languageButton.textContent =
-        currentLanguage === "en" ? "فارسی" : "English";
+        // Update existing error messages
+        validateAmount();
+        validateTerm();
+        validateRate();
+        validateType();
 
+        // Update results if they are currently visible
+        if (resultsState.style.display === "block") {
 
-    // Change placeholders
-    if (currentLanguage === "fa") {
+            const monthlyValue = toEnglishDigits(
+                monthlyResult.textContent.replace("£", "")
+            );
 
-        mortgageAmount.placeholder = "۳۰۰۰۰۰";
-        mortgageTerm.placeholder = "۲۵";
-        interestRate.placeholder = "۵٫۲۵";
+            const totalValue = toEnglishDigits(
+                totalResult.textContent.replace("£", "")
+            );
 
-    } else {
+            monthlyResult.textContent = formatMoney(
+                Number(monthlyValue)
+            );
 
-        mortgageAmount.placeholder = "300000";
-        mortgageTerm.placeholder = "25";
-        interestRate.placeholder = "5.25";
+            totalResult.textContent = formatMoney(
+                Number(totalValue)
+            );
+        }
 
-    }
+        // Fade the card back in
+        card.classList.remove("language-changing");
 
-
-    // Convert existing input values
-    [mortgageAmount, mortgageTerm, interestRate].forEach(function(input) {
-
-        const englishValue = toEnglishDigits(input.value);
-
-        input.value = currentLanguage === "fa"
-            ? toPersianDigits(englishValue)
-            : englishValue;
-
-    });
-
-
-    // Update existing error messages
-    validateAmount();
-    validateTerm();
-    validateRate();
-    validateType();
-
-
-    // Update results if they are currently visible
-    if (resultsState.style.display === "block") {
-
-        const monthlyValue = toEnglishDigits(
-            monthlyResult.textContent.replace("£", "")
-        );
-
-        const totalValue = toEnglishDigits(
-            totalResult.textContent.replace("£", "")
-        );
-
-        monthlyResult.textContent = formatMoney(
-            Number(monthlyValue)
-        );
-
-        totalResult.textContent = formatMoney(
-            Number(totalValue)
-        );
-
-    }
-
+    }, 200);
 }
 
 
