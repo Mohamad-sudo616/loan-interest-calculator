@@ -1,8 +1,4 @@
 
-// ======================================
-// 1. HTML ELEMENTS
-// ======================================
-
 const emptyState = document.querySelector(".empty-state");
 const resultsState = document.querySelector(".results-state");
 
@@ -23,10 +19,7 @@ const rateError = document.getElementById("rate-error");
 const typeError = document.getElementById("type-error");
 
 
-// ======================================
-// 2. LANGUAGE TRANSLATIONS
-// ======================================
-
+//ایده تغییر زبان با راهنمای هوش مصنوعی
 const translations = {
 
     en: {
@@ -90,21 +83,16 @@ const translations = {
     }
 
 };
+//
 
 
-// ======================================
-// 3. CURRENT LANGUAGE
-// ======================================
+
+
 
 let currentLanguage = "en";
 let hasSubmitted = false;
 
 
-// ======================================
-// 4. NUMBER CONVERSION
-// ======================================
-
-// English numbers to Persian numbers
 function toPersianDigits(value) {
 
     return String(value)
@@ -115,8 +103,6 @@ function toPersianDigits(value) {
 
 }
 
-
-// Persian numbers to English numbers
 function toEnglishDigits(value) {
 
     return String(value)
@@ -132,8 +118,6 @@ function toEnglishDigits(value) {
 
 }
 
-
-// Format currency according to language
 function formatMoney(value) {
 
     const formatter = new Intl.NumberFormat(
@@ -149,11 +133,6 @@ function formatMoney(value) {
 }
 
 
-// ======================================
-// 5. INPUT RESTRICTIONS
-// ======================================
-
-// Allow whole numbers
 function allowNumbersOnly(input) {
 
     let value = toEnglishDigits(input.value);
@@ -166,8 +145,6 @@ function allowNumbersOnly(input) {
 
 }
 
-
-// Allow decimal numbers
 function allowDecimal(input) {
 
     let value = toEnglishDigits(input.value);
@@ -183,7 +160,6 @@ function allowDecimal(input) {
 }
 
 
-// Input event listeners
 mortgageAmount.addEventListener("input", function() {
     
 
@@ -207,10 +183,6 @@ interestRate.addEventListener("input", function() {
 });
 
 
-// ======================================
-// 6. ERROR HANDLING
-// ======================================
-
 function showError(input, errorElement, message) {
 
     errorElement.textContent = message;
@@ -227,9 +199,6 @@ function clearError(input, errorElement) {
 }
 
 
-// ======================================
-// 7. INPUT VALIDATION
-// ======================================
 
 function validateAmount() {
 
@@ -350,7 +319,6 @@ function validateType() {
 }
 
 
-// Mortgage type validation
 document.querySelectorAll(
     'input[name="mortgageType"]'
 ).forEach(function(radio) {
@@ -359,10 +327,6 @@ document.querySelectorAll(
 
 });
 
-
-// ======================================
-// 8. MORTGAGE CALCULATIONS
-// ======================================
 
 calculateButton.addEventListener("click", function() {
     hasSubmitted = true;
@@ -376,7 +340,6 @@ calculateButton.addEventListener("click", function() {
         return;
     }
 
-    // Convert inputs to English digits for calculations
     const amount = Number(
         toEnglishDigits(mortgageAmount.value)
     );
@@ -399,7 +362,6 @@ calculateButton.addEventListener("click", function() {
     let totalRepayment;
 
 
-    // Repayment mortgage
     if (mortgageType === "repayment") {
 
         const monthlyRate = rate / 100 / 12;
@@ -424,7 +386,6 @@ calculateButton.addEventListener("click", function() {
 
     }
 
-    // Interest Only mortgage
     else {
 
         monthlyPayment = amount * (rate / 100 / 12);
@@ -434,7 +395,6 @@ calculateButton.addEventListener("click", function() {
     }
 
 
-    // Display results in selected language
     monthlyResult.textContent = formatMoney(monthlyPayment);
     totalResult.textContent = formatMoney(totalRepayment);
 
@@ -444,16 +404,10 @@ calculateButton.addEventListener("click", function() {
 });
 
 
-
-// ======================================
-// 9. LANGUAGE SWITCHING
-// ======================================
-
 function changeLanguage() {
 
     const card = document.querySelector(".card");
 
-    // Start fade-out animation
     card.classList.add("language-changing");
 
     setTimeout(() => {
@@ -462,28 +416,23 @@ function changeLanguage() {
 
         const language = translations[currentLanguage];
 
-        // Translate all HTML elements
         document.querySelectorAll("[data-i18n]").forEach(function(element) {
             const key = element.dataset.i18n;
             element.textContent = language[key];
         });
 
-        // Change page direction
         document.documentElement.lang = currentLanguage;
         document.documentElement.dir =
             currentLanguage === "fa" ? "rtl" : "ltr";
 
-        // Mirror the calculator
         card.classList.toggle("rtl", currentLanguage === "fa");
 
-        // Change language button text
         languageButton.textContent =
             currentLanguage === "en" ? "فارسی" : "English";
 
-        // Change placeholders
         if (currentLanguage === "fa") {
             mortgageAmount.placeholder = "۳۰۰۰۰۰";
-            mortgageTerm.placeholder = "۲۵";
+            mortgageTerm.placeholder = "۲۰";
             interestRate.placeholder = "۵٫۲۵";
         } else {
             mortgageAmount.placeholder = "300000";
@@ -491,22 +440,24 @@ function changeLanguage() {
             interestRate.placeholder = "5.25";
         }
 
-        // Convert existing input values
-        [mortgageAmount, mortgageTerm, interestRate].forEach(function(input) {
-            const englishValue = toEnglishDigits(input.value);
 
-            input.value = currentLanguage === "fa"
-                ? toPersianDigits(englishValue)
-                : englishValue;
-        });
 
-        // Update existing error messages
-        validateAmount();
-        validateTerm();
-        validateRate();
-        validateType();
+document.querySelectorAll(".error-message").forEach(function(error) {
+    error.textContent = "";
+});
 
-        // Update results if they are currently visible
+
+document.querySelectorAll(".input-box.invalid").forEach(function(box) {
+    box.classList.remove("invalid");
+});
+
+
+
+
+[mortgageAmount, mortgageTerm, interestRate].forEach(function(input) {
+    input.value = "";
+});
+
         if (resultsState.style.display === "block") {
 
             const monthlyValue = toEnglishDigits(
@@ -526,44 +477,34 @@ function changeLanguage() {
             );
         }
 
-        // Fade the card back in
         card.classList.remove("language-changing");
 
     }, 200);
 }
 
 
-// Language button listener
 languageButton.addEventListener("click", changeLanguage);
 
-
-// ======================================
-// 10. CLEAR ALL BUTTON
-// ======================================
 
 clearButton.addEventListener("click", function() {
     hasSubmitted = false;
 
-    // Clear input fields
     mortgageAmount.value = "";
     mortgageTerm.value = "";
     interestRate.value = "";
 
 
-    // Select Repayment by default
     document.querySelector(
         'input[name="mortgageType"][value="repayment"]'
     ).checked = true;
 
 
-    // Clear error messages
     amountError.textContent = "";
     termError.textContent = "";
     rateError.textContent = "";
     typeError.textContent = "";
 
 
-    // Remove red borders
     document.querySelectorAll(".input-box").forEach(function(box) {
 
         box.classList.remove("invalid");
@@ -571,12 +512,10 @@ clearButton.addEventListener("click", function() {
     });
 
 
-    // Reset results
     monthlyResult.textContent = formatMoney(0);
     totalResult.textContent = formatMoney(0);
 
 
-    // Show empty state again
     emptyState.style.display = "flex";
     resultsState.style.display = "none";
 
