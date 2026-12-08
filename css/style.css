@@ -342,50 +342,22 @@ body {
 
 
 
-
 /* Persian / RTL layout */
 
 .card.rtl {
     direction: rtl;
+    flex-direction: row;
+    margin-left: 40px;
 }
+
 
 .card.rtl .left-content,
 .card.rtl .right-content {
     text-align: right;
 }
 
-.card.rtl .card::after {
-    right: auto;
-    left: 0;
-        border-radius: 20px 0 100px 20px;
-
-}
-
-
-
-
-
-
-
-/* Persian layout */
-
-.card.rtl {
-    direction: rtl;
-}
-
-.card.rtl .left-content,
-.card.rtl .right-content {
-    text-align: right;
-}
-
-.card.rtl .header-row {
-    direction: rtl;
-}
-
-.card.rtl .header-actions {
-    direction: rtl;
-}
-
+.card.rtl .header-row,
+.card.rtl .header-actions,
 .card.rtl .form-row {
     direction: rtl;
 }
@@ -400,32 +372,18 @@ body {
     border-radius: 20px 0 100px 20px;
 }
 
-/* Keep numbers readable */
 .card.rtl input {
     direction: ltr;
     text-align: right;
 }
 
-
-.card.rtl .results-state {
-    direction: rtl;
-    text-align: right;
-}
-
-.card.rtl .results-state > p {
-    text-align: right;
-}
-
-.card.rtl .result-card {
-    direction: rtl;
-    text-align: right;
-}
-
+.card.rtl .results-state,
+.card.rtl .result-card,
 .card.rtl .monthly-payment,
 .card.rtl .total-payment {
+    direction: rtl;
     text-align: right;
 }
-
 
 /* Tablet Responsive */
 @media screen and (min-width: 601px) and (max-width: 900px) {
@@ -461,6 +419,10 @@ body {
         padding: 18px;
     }
 
+    /* Persian tablet layout */
+    .card.rtl {
+        flex-direction: row-reverse;
+    }
 }
 
 
@@ -528,4 +490,31 @@ body {
         overflow-wrap: anywhere;
     }
 
+    /* Persian mobile layout */
+    .card.rtl {
+        flex-direction: column;
+    }
+
+    .card.rtl .left-content,
+    .card.rtl .right-content {
+        text-align: right;
+    }
+
+    .card.rtl .right-content {
+        align-items: stretch;
+    }
+
+    .card.rtl .empty-state {
+        text-align: center;
+        align-items: center;
+    }
+
+    .card.rtl .results-state,
+    .card.rtl .result-card {
+        text-align: right;
+    }
+
+    .card.rtl .form-row {
+        direction: rtl;
+    }
 }
