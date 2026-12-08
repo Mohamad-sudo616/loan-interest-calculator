@@ -342,7 +342,7 @@ body {
 
 
 
-/* Persian / RTL layout */
+/* with ai help*/
 
 .card.rtl {
     direction: rtl;
@@ -384,7 +384,6 @@ body {
     text-align: right;
 }
 
-/* Tablet Responsive */
 @media screen and (min-width: 601px) and (max-width: 900px) {
 
     body {
@@ -419,14 +418,12 @@ body {
         padding: 18px;
     }
 
-    /* Persian tablet layout */
     .card.rtl {
         flex-direction: row;
     }
 }
 
 
-/* Mobile Responsive */
 @media screen and (max-width: 600px) {
 
     
