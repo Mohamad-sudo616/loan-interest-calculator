@@ -13,100 +13,133 @@
     <div class="desktop-layout">
         <div class="card">
             
-            <div class="left-content">
-<div class="header-row">
-    <h3 id="calculator-title" data-i18n="title">
-        Mortgage Calculator
-    </h3>
 
-    <div class="header-actions">
+<div class="left-content">
 
-        <button type="button" id="language-button" class="language-button">
-            فارسی
-        </button>
+    <div class="header-row">
+        <h3 id="calculator-title" data-i18n="title">
+            Mortgage Calculator
+        </h3>
 
-        <button type="button" id="clear-button"
-                class="clear-button" data-i18n="clear">
-            Clear All
-        </button>
+        <div class="header-actions">
+            <button type="button" id="language-button"
+                    class="language-button">
+                فارسی
+            </button>
 
-    </div>
-</div>
-                <div class="form-group-1">
-
-<label data-i18n="amount">Mortgage Amount</label>
-
-                    <div class="input-box">
-                        <span id="currency-symbol">£</span>
-                        <input type="text" inputmode="decimal" id="mortgage-amount" placeholder="300000">
-                    </div>
-                    <small class="error-message" id="amount-error"></small>
-
-
-                </div>
-                
-
-<div class="form-row">
-    
-                    <div class="form-group">
-        <label data-i18n="term">Mortgage Term</label>
-    
-        <div class="input-box">
-             <input type="text" inputmode="numeric" id="mortgage-term" placeholder="20">
-            <span data-i18n="years">years</span>
+            <button type="button" id="clear-button"
+                    class="clear-button" data-i18n="clear">
+                Clear All
+            </button>
         </div>
-        <small class="error-message" id="term-error"></small>
     </div>
-    
-    
-        <div class="form-group">
-            <label data-i18n="rate">Interest Rate</label>
-    
+
+    <form id="mortgage-form" novalidate>
+
+        <!-- Mortgage Amount -->
+        <div class="form-group-1">
+
+            <label data-i18n="amount">Mortgage Amount</label>
+
             <div class="input-box">
-                <input type="text" inputmode="decimal" id="interest-rate" placeholder="5.25">
-                <span>%</span>
+                <span id="currency-symbol">£</span>
+
+                <input
+                    type="text"
+                    inputmode="numeric"
+                    id="mortgage-amount"
+                    placeholder="300000"
+                >
             </div>
-            <small class="error-message" id="rate-error"></small>
+
+            <small class="error-message" id="amount-error"></small>
+
         </div>
-</div>
 
+        <!-- Mortgage Term and Interest Rate -->
+        <div class="form-row">
 
+            <div class="form-group">
 
-            <div class="form-group-2">
+                <label data-i18n="term">Mortgage Term</label>
 
-                <label data-i18n="type">Mortgage Type</label>
-<label class="radio-option">
+                <div class="input-box">
+                    <input
+                        type="text"
+                        inputmode="numeric"
+                        id="mortgage-term"
+                        placeholder="20"
+                    >
 
-    <input type="radio" name="mortgageType"
-           value="repayment" checked>
+                    <span data-i18n="years">years</span>
+                </div>
 
-    <span data-i18n="repayment">Repayment</span>
+                <small class="error-message" id="term-error"></small>
 
-</label>
+            </div>
 
-<label class="radio-option">
+            <div class="form-group">
 
-    <input type="radio" name="mortgageType"
-           value="interest">
+                <label data-i18n="rate">Interest Rate</label>
 
-    <span data-i18n="interest">Interest Only</span>
+                <div class="input-box">
+                    <input
+                        type="text"
+                        inputmode="decimal"
+                        id="interest-rate"
+                        placeholder="5.25"
+                    >
 
-</label>
+                    <span>%</span>
+                </div>
+
+                <small class="error-message" id="rate-error"></small>
+
+            </div>
+
+        </div>
+
+        <!-- Mortgage Type -->
+        <div class="form-group-2">
+
+            <label data-i18n="type">Mortgage Type</label>
+
+            <label class="radio-option">
+                <input
+                    type="radio"
+                    name="mortgageType"
+                    value="repayment"
+                    checked
+                >
+                <span data-i18n="repayment">Repayment</span>
+            </label>
+
+            <label class="radio-option">
+                <input
+                    type="radio"
+                    name="mortgageType"
+                    value="interest"
+                >
+                <span data-i18n="interest">Interest Only</span>
+            </label>
 
             <small class="error-message" id="type-error"></small>
-            </div>
-
-<button type="button"
-        class="calculate-button"
-        id="calculate-button"
-        data-i18n="calculate">
-
-    Calculate Repayments
-
-</button>
-
 
         </div>
+
+        <button
+            type="submit"
+            class="calculate-button"
+            id="calculate-button"
+            data-i18n="calculate"
+        >
+            Calculate Repayments
+        </button>
+
+    </form>
+
+</div>
+
 
 
 
