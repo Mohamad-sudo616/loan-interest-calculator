@@ -99,15 +99,7 @@ let currentLanguage = "en";
 let hasSubmitted = false;
 
 
-function toPersianDigits(value) {
 
-    return String(value)
-        .replace(/[0-9]/g, function(digit) {
-            return "۰۱۲۳۴۵۶۷۸۹"[Number(digit)];
-        })
-        .replace(/\./g, "٫");
-
-}
 
 function toEnglishDigits(value) {
 
@@ -474,6 +466,33 @@ function updatePlaceholders() {
 }
 
 
+function resetForm() {
+    hasSubmitted = false;
+
+    mortgageAmount.value = "";
+    mortgageTerm.value = "";
+    interestRate.value = "";
+
+    document.querySelector(
+        'input[name="mortgageType"][value="repayment"]'
+    ).checked = true;
+
+    amountError.textContent = "";
+    termError.textContent = "";
+    rateError.textContent = "";
+    typeError.textContent = "";
+
+    document.querySelectorAll(".input-box").forEach(function(box) {
+        box.classList.remove("invalid");
+    });
+
+    monthlyResult.textContent = formatMoney(0);
+    totalResult.textContent = formatMoney(0);
+
+    emptyState.style.display = "flex";
+    resultsState.style.display = "none";
+}
+
 function changeLanguage() {
 
     const card = document.querySelector(".card");
@@ -484,96 +503,20 @@ function changeLanguage() {
 
         currentLanguage = currentLanguage === "en" ? "fa" : "en";
 
-        // Update language-related settings
         updateTranslations();
         updateDirection();
         updateCurrency();
         updatePlaceholders();
 
-        // Update language button
         languageButton.textContent =
             currentLanguage === "en" ? "فارسی" : "English";
 
-        // Clear previous errors
-        document.querySelectorAll(".error-message").forEach(error => {
-            error.textContent = "";
-        });
-
-        document.querySelectorAll(".input-box").forEach(box => {
-            box.classList.remove("invalid");
-        });
-
-        // Reset results
-        resultsState.style.display = "none";
-        emptyState.style.display = "flex";
-
-        monthlyResult.textContent = "";
-        totalResult.textContent = "";
-
-        // Clear input values
-        mortgageAmount.value = "";
-        mortgageTerm.value = "";
-        interestRate.value = "";
-
-        // Reset submission state
-        hasSubmitted = false;
+        resetForm();
 
         card.classList.remove("language-changing");
 
     }, 200);
 }
-
-
-        // Reset calculation results when changing language
-resultsState.style.display = "none";
-emptyState.style.display = "flex";
-
-// Clear old result values
-monthlyResult.textContent = "";
-totalResult.textContent = "";
-
-
-
-document.querySelectorAll(".error-message").forEach(function(error) {
-    error.textContent = "";
-});
-
-
-document.querySelectorAll(".input-box.invalid").forEach(function(box) {
-    box.classList.remove("invalid");
-});
-
-
-
-
-[mortgageAmount, mortgageTerm, interestRate].forEach(function(input) {
-    input.value = "";
-});
-
-        if (resultsState.style.display === "block") {
-
-            const monthlyValue = toEnglishDigits(
-                monthlyResult.textContent.replace("£", "")
-            );
-
-            const totalValue = toEnglishDigits(
-                totalResult.textContent.replace("£", "")
-            );
-
-            monthlyResult.textContent = formatMoney(
-                Number(monthlyValue)
-            );
-
-            totalResult.textContent = formatMoney(
-                Number(totalValue)
-            );
-        }
-
-        card.classList.remove("language-changing");
-
-    }, 200);
-}
-
 
 languageButton.addEventListener("click", changeLanguage);
 
