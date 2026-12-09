@@ -18,6 +18,11 @@ const termError = document.getElementById("term-error");
 const rateError = document.getElementById("rate-error");
 const typeError = document.getElementById("type-error");
 
+const currencySymbol = document.getElementById("currency-symbol");
+
+const GBP_TO_RIAL = 3787000;
+const MAX_AMOUNT_GBP = 1000000;
+
 
 //ایده تغییر زبان با راهنمای هوش مصنوعی
 const translations = {
@@ -50,6 +55,7 @@ const translations = {
         maxTerm: "Maximum term is 20 years",
         invalidRate: "Enter a valid interest rate",
         invalidType: "Please select a mortgage type"
+        
     },
 
     fa: {
@@ -128,7 +134,9 @@ function formatMoney(value) {
         }
     );
 
-    return "£" + formatter.format(value);
+    const symbol = currentLanguage === "fa" ? "﷼" : "£";
+
+return symbol + formatter.format(value);
 
 }
 
@@ -222,12 +230,25 @@ function validateAmount() {
 
     }
 
-    if (Number(value) > 1000000) {
+    const maxAmount = currentLanguage === "fa"
+    ? MAX_AMOUNT_GBP * GBP_TO_RIAL
+    : MAX_AMOUNT_GBP;
 
-        showError(mortgageAmount, amountError, language.maxAmount);
-        return false;
+if (Number(value) > maxAmount) {
 
+    let errorMessage = language.maxAmount;
+
+    if (currentLanguage === "fa") {
+        const formattedLimit = new Intl.NumberFormat("fa-IR")
+            .format(maxAmount);
+
+        errorMessage = `حداکثر مبلغ وام ${formattedLimit} ریال است`;
     }
+
+    showError(mortgageAmount, amountError, errorMessage);
+    return false;
+
+}
 
     clearError(mortgageAmount, amountError);
     return true;
@@ -406,6 +427,8 @@ calculateButton.addEventListener("click", function() {
 
 function changeLanguage() {
 
+    
+
     const card = document.querySelector(".card");
 
     card.classList.add("language-changing");
@@ -413,6 +436,9 @@ function changeLanguage() {
     setTimeout(() => {
 
         currentLanguage = currentLanguage === "en" ? "fa" : "en";
+
+        currencySymbol.textContent =
+    currentLanguage === "fa" ? "﷼" : "£";
 
         const language = translations[currentLanguage];
 
@@ -439,6 +465,14 @@ function changeLanguage() {
             mortgageTerm.placeholder = "25";
             interestRate.placeholder = "5.25";
         }
+
+        // Reset calculation results when changing language
+resultsState.style.display = "none";
+emptyState.style.display = "flex";
+
+// Clear old result values
+monthlyResult.textContent = "";
+totalResult.textContent = "";
 
 
 
