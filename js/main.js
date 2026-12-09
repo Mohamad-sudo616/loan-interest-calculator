@@ -1,4 +1,4 @@
-
+const mortgageForm = document.getElementById("mortgage-form");
 const emptyState = document.querySelector(".empty-state");
 const resultsState = document.querySelector(".results-state");
 
@@ -141,74 +141,55 @@ return symbol + formatter.format(value);
 }
 
 
-function allowNumbersOnly(input) {
 
-    let value = toEnglishDigits(input.value);
-
-    value = value.replace(/[^0-9]/g, "");
-
-    input.value = currentLanguage === "fa"
-        ? toPersianDigits(value)
-        : value;
-
-}
-
-function allowDecimal(input) {
-
-    let value = toEnglishDigits(input.value);
-
-    value = value
-        .replace(/[^0-9.]/g, "")
-        .replace(/(\..*)\./g, "$1");
-
-    input.value = currentLanguage === "fa"
-        ? toPersianDigits(value)
-        : value;
-
-}
 
 
 mortgageAmount.addEventListener("input", function() {
-    
 
-    allowNumbersOnly(mortgageAmount);
-    validateAmount();
+    if (hasSubmitted) {
+        validateAmount();
+    }
 
 });
 
 mortgageTerm.addEventListener("input", function() {
 
-    allowNumbersOnly(mortgageTerm);
-    validateTerm();
+    if (hasSubmitted) {
+        validateTerm();
+    }
 
 });
 
 interestRate.addEventListener("input", function() {
 
-    allowDecimal(interestRate);
-    validateRate();
+    if (hasSubmitted) {
+        validateRate();
+    }
 
 });
 
 
-function showError(input, errorElement, message) {
+function validateField(input, errorElement, getError) {
 
-    errorElement.textContent = message;
-    input.parentElement.classList.add("invalid");
+    const errorMessage = getError();
+
+    errorElement.textContent = errorMessage;
+
+    if (input) {
+        input.parentElement.classList.toggle(
+            "invalid",
+            errorMessage !== ""
+        );
+    }
+
+    return errorMessage === "";
 
 }
 
 
-function clearError(input, errorElement) {
-
-    errorElement.textContent = "";
-    input.parentElement.classList.remove("invalid");
-
-}
 
 
-
-function validateAmount() {
+function getAmountError() {
 
     const value = toEnglishDigits(
         mortgageAmount.value.trim()
@@ -217,46 +198,47 @@ function validateAmount() {
     const language = translations[currentLanguage];
 
     if (value === "") {
-
-        showError(mortgageAmount, amountError, language.required);
-        return false;
-
+        return language.required;
     }
 
     if (!/^[1-9]\d*$/.test(value)) {
-
-        showError(mortgageAmount, amountError, language.invalidAmount);
-        return false;
-
+        return language.invalidAmount;
     }
 
     const maxAmount = currentLanguage === "fa"
-    ? MAX_AMOUNT_GBP * GBP_TO_RIAL
-    : MAX_AMOUNT_GBP;
+        ? MAX_AMOUNT_GBP * GBP_TO_RIAL
+        : MAX_AMOUNT_GBP;
 
-if (Number(value) > maxAmount) {
+    if (Number(value) > maxAmount) {
 
-    let errorMessage = language.maxAmount;
+        if (currentLanguage === "fa") {
 
-    if (currentLanguage === "fa") {
-        const formattedLimit = new Intl.NumberFormat("fa-IR")
-            .format(maxAmount);
+            const formattedLimit = new Intl.NumberFormat("fa-IR")
+                .format(maxAmount);
 
-        errorMessage = `حداکثر مبلغ وام ${formattedLimit} ریال است`;
+            return `حداکثر مبلغ وام ${formattedLimit} ریال است`;
+        }
+
+        return language.maxAmount;
     }
 
-    showError(mortgageAmount, amountError, errorMessage);
-    return false;
-
-}
-
-    clearError(mortgageAmount, amountError);
-    return true;
-
+    return "";
 }
 
 
-function validateTerm() {
+function validateAmount() {
+
+    return validateField(
+        mortgageAmount,
+        amountError,
+        getAmountError
+    );
+
+}
+
+
+
+function getTermError() {
 
     const value = toEnglishDigits(
         mortgageTerm.value.trim()
@@ -265,33 +247,34 @@ function validateTerm() {
     const language = translations[currentLanguage];
 
     if (value === "") {
-
-        showError(mortgageTerm, termError, language.required);
-        return false;
-
+        return language.required;
     }
 
     if (!/^[1-9]\d*$/.test(value)) {
-
-        showError(mortgageTerm, termError, language.invalidTerm);
-        return false;
-
+        return language.invalidTerm;
     }
 
     if (Number(value) > 20) {
-
-        showError(mortgageTerm, termError, language.maxTerm);
-        return false;
-
+        return language.maxTerm;
     }
 
-    clearError(mortgageTerm, termError);
-    return true;
+    return "";
+}
+
+
+function validateTerm() {
+
+    return validateField(
+        mortgageTerm,
+        termError,
+        getTermError
+    );
 
 }
 
 
-function validateRate() {
+
+function getRateError() {
 
     const value = toEnglishDigits(
         interestRate.value.trim()
@@ -300,26 +283,29 @@ function validateRate() {
     const language = translations[currentLanguage];
 
     if (value === "") {
-
-        showError(interestRate, rateError, language.required);
-        return false;
-
+        return language.required;
     }
 
     if (!/^\d+(\.\d+)?$/.test(value)) {
-
-        showError(interestRate, rateError, language.invalidRate);
-        return false;
-
+        return language.invalidRate;
     }
 
-    clearError(interestRate, rateError);
-    return true;
+    return "";
+}
+
+
+function validateRate() {
+
+    return validateField(
+        interestRate,
+        rateError,
+        getRateError
+    );
 
 }
 
 
-function validateType() {
+function getTypeError() {
 
     const selectedType = document.querySelector(
         'input[name="mortgageType"]:checked'
@@ -328,14 +314,20 @@ function validateType() {
     const language = translations[currentLanguage];
 
     if (!selectedType) {
-
-        typeError.textContent = language.invalidType;
-        return false;
-
+        return language.invalidType;
     }
 
-    typeError.textContent = "";
-    return true;
+    return "";
+}
+
+
+function validateType() {
+
+    const error = getTypeError();
+
+    typeError.textContent = error;
+
+    return error === "";
 
 }
 
@@ -344,12 +336,21 @@ document.querySelectorAll(
     'input[name="mortgageType"]'
 ).forEach(function(radio) {
 
-    radio.addEventListener("change", validateType);
+    radio.addEventListener("change", function() {
+
+        if (hasSubmitted) {
+            validateType();
+        }
+
+    });
 
 });
 
 
-calculateButton.addEventListener("click", function() {
+mortgageForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
     hasSubmitted = true;
 
     const amountValid = validateAmount();
