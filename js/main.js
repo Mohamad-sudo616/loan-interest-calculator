@@ -346,43 +346,12 @@ document.querySelectorAll(
 
 });
 
-
-mortgageForm.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    hasSubmitted = true;
-
-    const amountValid = validateAmount();
-    const termValid = validateTerm();
-    const rateValid = validateRate();
-    const typeValid = validateType();
-
-    if (!amountValid || !termValid || !rateValid || !typeValid) {
-        return;
-    }
-
-    const amount = Number(
-        toEnglishDigits(mortgageAmount.value)
-    );
-
-    const years = Number(
-        toEnglishDigits(mortgageTerm.value)
-    );
-
-    const rate = Number(
-        toEnglishDigits(interestRate.value)
-    );
-
-    const mortgageType = document.querySelector(
-        'input[name="mortgageType"]:checked'
-    ).value;
+function calculateMortgage(amount, years, rate, mortgageType) {
 
     const numberOfPayments = years * 12;
 
     let monthlyPayment;
     let totalRepayment;
-
 
     if (mortgageType === "repayment") {
 
@@ -401,21 +370,53 @@ mortgageForm.addEventListener("submit", function(event) {
 
             monthlyPayment = amount *
                 (monthlyRate * factor) / (factor - 1);
-
         }
 
         totalRepayment = monthlyPayment * numberOfPayments;
 
-    }
-
-    else {
+    } else {
 
         monthlyPayment = amount * (rate / 100 / 12);
 
         totalRepayment = monthlyPayment * numberOfPayments;
-
     }
 
+    return {
+        monthlyPayment,
+        totalRepayment
+    };
+}
+
+
+mortgageForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    hasSubmitted = true;
+
+    const amountValid = validateAmount();
+    const termValid = validateTerm();
+    const rateValid = validateRate();
+    const typeValid = validateType();
+
+    if (!amountValid || !termValid || !rateValid || !typeValid) {
+        return;
+    }
+
+    const amount = Number(toEnglishDigits(mortgageAmount.value));
+    const years = Number(toEnglishDigits(mortgageTerm.value));
+    const rate = Number(toEnglishDigits(interestRate.value));
+
+    const mortgageType = document.querySelector(
+        'input[name="mortgageType"]:checked'
+    ).value;
+
+    const { monthlyPayment, totalRepayment } = calculateMortgage(
+        amount,
+        years,
+        rate,
+        mortgageType
+    );
 
     monthlyResult.textContent = formatMoney(monthlyPayment);
     totalResult.textContent = formatMoney(totalRepayment);
@@ -426,9 +427,54 @@ mortgageForm.addEventListener("submit", function(event) {
 });
 
 
-function changeLanguage() {
+function updateTranslations() {
 
-    
+    const language = translations[currentLanguage];
+
+    document.querySelectorAll("[data-i18n]").forEach(function(element) {
+
+        const key = element.dataset.i18n;
+
+        element.textContent = language[key];
+
+    });
+
+}
+
+function updateDirection() {
+
+    const isPersian = currentLanguage === "fa";
+
+    document.documentElement.lang = currentLanguage;
+
+    document.documentElement.dir = isPersian ? "rtl" : "ltr";
+
+    document.querySelector(".card").classList.toggle("rtl", isPersian);
+
+}
+
+function updateCurrency() {
+
+    currencySymbol.textContent =
+        currentLanguage === "fa" ? "﷼" : "£";
+
+}
+
+
+function updatePlaceholders() {
+
+    const isPersian = currentLanguage === "fa";
+
+    mortgageAmount.placeholder = isPersian ? "۳۰۰۰۰۰" : "300000";
+
+    mortgageTerm.placeholder = isPersian ? "۲۰" : "20";
+
+    interestRate.placeholder = isPersian ? "۵٫۲۵" : "5.25";
+
+}
+
+
+function changeLanguage() {
 
     const card = document.querySelector(".card");
 
@@ -438,34 +484,45 @@ function changeLanguage() {
 
         currentLanguage = currentLanguage === "en" ? "fa" : "en";
 
-        currencySymbol.textContent =
-    currentLanguage === "fa" ? "﷼" : "£";
+        // Update language-related settings
+        updateTranslations();
+        updateDirection();
+        updateCurrency();
+        updatePlaceholders();
 
-        const language = translations[currentLanguage];
-
-        document.querySelectorAll("[data-i18n]").forEach(function(element) {
-            const key = element.dataset.i18n;
-            element.textContent = language[key];
-        });
-
-        document.documentElement.lang = currentLanguage;
-        document.documentElement.dir =
-            currentLanguage === "fa" ? "rtl" : "ltr";
-
-        card.classList.toggle("rtl", currentLanguage === "fa");
-
+        // Update language button
         languageButton.textContent =
             currentLanguage === "en" ? "فارسی" : "English";
 
-        if (currentLanguage === "fa") {
-            mortgageAmount.placeholder = "۳۰۰۰۰۰";
-            mortgageTerm.placeholder = "۲۰";
-            interestRate.placeholder = "۵٫۲۵";
-        } else {
-            mortgageAmount.placeholder = "300000";
-            mortgageTerm.placeholder = "25";
-            interestRate.placeholder = "5.25";
-        }
+        // Clear previous errors
+        document.querySelectorAll(".error-message").forEach(error => {
+            error.textContent = "";
+        });
+
+        document.querySelectorAll(".input-box").forEach(box => {
+            box.classList.remove("invalid");
+        });
+
+        // Reset results
+        resultsState.style.display = "none";
+        emptyState.style.display = "flex";
+
+        monthlyResult.textContent = "";
+        totalResult.textContent = "";
+
+        // Clear input values
+        mortgageAmount.value = "";
+        mortgageTerm.value = "";
+        interestRate.value = "";
+
+        // Reset submission state
+        hasSubmitted = false;
+
+        card.classList.remove("language-changing");
+
+    }, 200);
+}
+
 
         // Reset calculation results when changing language
 resultsState.style.display = "none";
@@ -555,3 +612,5 @@ clearButton.addEventListener("click", function() {
     resultsState.style.display = "none";
 
 });
+
+
