@@ -88,8 +88,8 @@ html[lang="fa"] body {
     display: none;
     width: 100%;
     text-align: left;
+    margin-bottom: 40px;
 }
-
 .results-state h3 {
     color: white;
     font-size: 30px;
@@ -285,9 +285,7 @@ html[lang="fa"] body {
     text-align: center;
 }
 
-.results-state {
-    display: none;
-}
+
 
 
 .error-message {
@@ -329,12 +327,7 @@ html[lang="fa"] body {
 }
 
 
-.results-state {
-    display: none;
-    width: 100%;
-    text-align: left;
-    margin-bottom: 40px;
-}
+
 
 .header-actions {
     display: flex;
