@@ -134,13 +134,13 @@ return symbol + formatter.format(value);
 
 
 mortgageAmount.addEventListener("input", function() {
-    validateAmount();
-    resetResultsOnInput();
+    handleInput(mortgageAmount, amountError, getAmountError);
 });
 
+
+
 mortgageTerm.addEventListener("input", function() {
-    validateTerm();
-    resetResultsOnInput();
+    handleInput(mortgageTerm, termError, getTermError);
 });
 
 
@@ -169,7 +169,7 @@ interestRate.addEventListener("input", function() {
 
 this.value = value;
 
-validateRate();
+validateField(interestRate, rateError, getRateError);
 resetResultsOnInput();
 
 });
@@ -192,6 +192,13 @@ function validateField(input, errorElement, getError) {
 }
 
 
+function handleInput(input, errorElement, getError) {
+
+    validateField(input, errorElement, getError);
+
+    resetResultsOnInput();
+
+}
 
 
 function getAmountError() {
@@ -231,17 +238,6 @@ function getAmountError() {
 }
 
 
-function validateAmount() {
-
-    return validateField(
-        mortgageAmount,
-        amountError,
-        getAmountError
-    );
-
-}
-
-
 
 function getTermError() {
 
@@ -267,15 +263,6 @@ function getTermError() {
 }
 
 
-function validateTerm() {
-
-    return validateField(
-        mortgageTerm,
-        termError,
-        getTermError
-    );
-
-}
 
 
 
@@ -299,15 +286,6 @@ function getRateError() {
 }
 
 
-function validateRate() {
-
-    return validateField(
-        interestRate,
-        rateError,
-        getRateError
-    );
-
-}
 
 
 function getTypeError() {
@@ -398,10 +376,10 @@ mortgageForm.addEventListener("submit", function(event) {
 
     hasSubmitted = true;
 
-    const amountValid = validateAmount();
-    const termValid = validateTerm();
-    const rateValid = validateRate();
-    const typeValid = validateType();
+const amountValid = validateField(mortgageAmount, amountError, getAmountError);
+const termValid = validateField(mortgageTerm, termError, getTermError);
+const rateValid = validateField(interestRate, rateError, getRateError);
+const typeValid = validateType();
 
     if (!amountValid || !termValid || !rateValid || !typeValid) {
         return;
@@ -425,8 +403,7 @@ mortgageForm.addEventListener("submit", function(event) {
     monthlyResult.textContent = formatMoney(monthlyPayment);
     totalResult.textContent = formatMoney(totalRepayment);
 
-    emptyState.style.display = "none";
-    resultsState.style.display = "block";
+    showResultsState();
 
 });
 
@@ -478,16 +455,22 @@ function updatePlaceholders() {
 }
 
 
-function resetForm() {
-    hasSubmitted = false;
+function showEmptyState() {
 
-    mortgageAmount.value = "";
-    mortgageTerm.value = "";
-    interestRate.value = "";
+    emptyState.style.display = "flex";
+    resultsState.style.display = "none";
 
-    document.querySelector(
-        'input[name="mortgageType"][value="repayment"]'
-    ).checked = true;
+}
+
+
+function showResultsState() {
+
+    emptyState.style.display = "none";
+    resultsState.style.display = "block";
+
+}
+
+function clearErrors() {
 
     amountError.textContent = "";
     termError.textContent = "";
@@ -498,11 +481,27 @@ function resetForm() {
         box.classList.remove("invalid");
     });
 
+}
+
+
+function resetForm() {
+
+    hasSubmitted = false;
+
+    mortgageAmount.value = "";
+    mortgageTerm.value = "";
+    interestRate.value = "";
+
+    document.querySelector(
+        'input[name="mortgageType"][value="repayment"]'
+    ).checked = true;
+
+    clearErrors();
+
     monthlyResult.textContent = formatMoney(0);
     totalResult.textContent = formatMoney(0);
 
-    emptyState.style.display = "flex";
-    resultsState.style.display = "none";
+    showEmptyState();
 }
 
 function changeLanguage() {
@@ -537,8 +536,7 @@ function resetResultsOnInput() {
         monthlyResult.textContent = formatMoney(0);
         totalResult.textContent = formatMoney(0);
 
-        resultsState.style.display = "none";
-        emptyState.style.display = "flex";
+        showEmptyState();
 
     }
 }
