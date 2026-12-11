@@ -5,8 +5,6 @@ const resultsState = document.querySelector(".results-state");
 const mortgageAmount = document.getElementById("mortgage-amount");
 const mortgageTerm = document.getElementById("mortgage-term");
 const interestRate = document.getElementById("interest-rate");
-
-const calculateButton = document.getElementById("calculate-button");
 const clearButton = document.getElementById("clear-button");
 const languageButton = document.getElementById("language-button");
 
@@ -135,31 +133,46 @@ return symbol + formatter.format(value);
 
 
 
-
 mortgageAmount.addEventListener("input", function() {
-
-    if (hasSubmitted) {
-        validateAmount();
-    }
-
+    validateAmount();
+    resetResultsOnInput();
 });
 
 mortgageTerm.addEventListener("input", function() {
-
-    if (hasSubmitted) {
-        validateTerm();
-    }
-
+    validateTerm();
+    resetResultsOnInput();
 });
+
 
 interestRate.addEventListener("input", function() {
 
-    if (hasSubmitted) {
-        validateRate();
+    let value = toEnglishDigits(this.value);
+
+    value = value.replace(/[^\d.]/g, "");
+
+    const parts = value.split(".");
+    if (parts.length > 2) {
+        value = parts[0] + "." + parts.slice(1).join("");
     }
 
-});
+    const digits = value.replace(".", "");
 
+    if (digits.length > 4) {
+        value = digits.slice(0, 4);
+
+        if (this.value.includes(".") || value.length > 0) {
+            value = value.length > 2
+                ? value.slice(0, 2) + "." + value.slice(2)
+                : value;
+        }
+    }
+
+this.value = value;
+
+validateRate();
+resetResultsOnInput();
+
+});
 
 function validateField(input, errorElement, getError) {
 
@@ -330,9 +343,8 @@ document.querySelectorAll(
 
     radio.addEventListener("change", function() {
 
-        if (hasSubmitted) {
-            validateType();
-        }
+        validateType();
+        resetResultsOnInput();
 
     });
 
@@ -518,42 +530,22 @@ function changeLanguage() {
     }, 200);
 }
 
+function resetResultsOnInput() {
+
+    if (resultsState.style.display === "block") {
+
+        monthlyResult.textContent = formatMoney(0);
+        totalResult.textContent = formatMoney(0);
+
+        resultsState.style.display = "none";
+        emptyState.style.display = "flex";
+
+    }
+}
+
 languageButton.addEventListener("click", changeLanguage);
 
 
-clearButton.addEventListener("click", function() {
-    hasSubmitted = false;
-
-    mortgageAmount.value = "";
-    mortgageTerm.value = "";
-    interestRate.value = "";
-
-
-    document.querySelector(
-        'input[name="mortgageType"][value="repayment"]'
-    ).checked = true;
-
-
-    amountError.textContent = "";
-    termError.textContent = "";
-    rateError.textContent = "";
-    typeError.textContent = "";
-
-
-    document.querySelectorAll(".input-box").forEach(function(box) {
-
-        box.classList.remove("invalid");
-
-    });
-
-
-    monthlyResult.textContent = formatMoney(0);
-    totalResult.textContent = formatMoney(0);
-
-
-    emptyState.style.display = "flex";
-    resultsState.style.display = "none";
-
-});
+clearButton.addEventListener("click", resetForm);
 
 
