@@ -52,7 +52,8 @@ const translations = {
         invalidTerm: "Enter a valid number without leading zeros",
         maxTerm: "Maximum term is 20 years",
         invalidRate: "Enter a valid interest rate",
-        invalidType: "Please select a mortgage type"
+        invalidType: "Please select a mortgage type",
+        maxRate: "Interest rate cannot exceed 4 digits",
         
     },
 
@@ -83,7 +84,8 @@ const translations = {
         invalidTerm: "لطفاً مدت معتبری وارد کنید",
         maxTerm: "حداکثر مدت وام ۲۰ سال است",
         invalidRate: "لطفاً نرخ بهره معتبری وارد کنید",
-        invalidType: "لطفاً نوع وام را انتخاب کنید"
+        invalidType: "لطفاً نوع وام را انتخاب کنید",
+        maxRate: "نرخ بهره نمی‌تواند بیشتر از ۴ رقم باشد",
     }
 
 };
@@ -94,7 +96,7 @@ const translations = {
 
 
 let currentLanguage = "en";
-let hasSubmitted = false;
+
 
 
 
@@ -111,6 +113,14 @@ function toEnglishDigits(value) {
         .replace(/[٫٬]/g, function(separator) {
             return separator === "٫" ? "." : "";
         });
+
+}
+
+function toPersianDigits(value) {
+
+    return String(value).replace(/\d/g, function(digit) {
+        return "۰۱۲۳۴۵۶۷۸۹"[Number(digit)];
+    });
 
 }
 
@@ -151,26 +161,19 @@ interestRate.addEventListener("input", function() {
     value = value.replace(/[^\d.]/g, "");
 
     const parts = value.split(".");
+
     if (parts.length > 2) {
         value = parts[0] + "." + parts.slice(1).join("");
     }
 
-    const digits = value.replace(".", "");
-
-    if (digits.length > 4) {
-        value = digits.slice(0, 4);
-
-        if (this.value.includes(".") || value.length > 0) {
-            value = value.length > 2
-                ? value.slice(0, 2) + "." + value.slice(2)
-                : value;
-        }
+    if (currentLanguage === "fa") {
+        value = toPersianDigits(value);
     }
 
-this.value = value;
+    this.value = value;
 
-validateField(interestRate, rateError, getRateError);
-resetResultsOnInput();
+    validateField(interestRate, rateError, getRateError);
+    resetResultsOnInput();
 
 });
 
@@ -265,7 +268,6 @@ function getTermError() {
 
 
 
-
 function getRateError() {
 
     const value = toEnglishDigits(
@@ -282,9 +284,14 @@ function getRateError() {
         return language.invalidRate;
     }
 
+    const digits = value.replace(".", "");
+
+    if (digits.length > 4) {
+        return language.maxRate;
+    }
+
     return "";
 }
-
 
 
 
@@ -374,7 +381,7 @@ mortgageForm.addEventListener("submit", function(event) {
 
     event.preventDefault();
 
-    hasSubmitted = true;
+  
 
 const amountValid = validateField(mortgageAmount, amountError, getAmountError);
 const termValid = validateField(mortgageTerm, termError, getTermError);
@@ -486,7 +493,6 @@ function clearErrors() {
 
 function resetForm() {
 
-    hasSubmitted = false;
 
     mortgageAmount.value = "";
     mortgageTerm.value = "";
