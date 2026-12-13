@@ -154,6 +154,8 @@ mortgageTerm.addEventListener("input", function() {
 });
 
 
+
+
 interestRate.addEventListener("input", function() {
 
     let value = toEnglishDigits(this.value);
@@ -321,6 +323,32 @@ function validateType() {
 
 }
 
+function validateForm() {
+
+    const amountValid = validateField(
+        mortgageAmount,
+        amountError,
+        getAmountError
+    );
+
+    const termValid = validateField(
+        mortgageTerm,
+        termError,
+        getTermError
+    );
+
+    const rateValid = validateField(
+        interestRate,
+        rateError,
+        getRateError
+    );
+
+    const typeValid = validateType();
+
+    return amountValid && termValid && rateValid && typeValid;
+
+}
+
 
 document.querySelectorAll(
     'input[name="mortgageType"]'
@@ -383,14 +411,9 @@ mortgageForm.addEventListener("submit", function(event) {
 
   
 
-const amountValid = validateField(mortgageAmount, amountError, getAmountError);
-const termValid = validateField(mortgageTerm, termError, getTermError);
-const rateValid = validateField(interestRate, rateError, getRateError);
-const typeValid = validateType();
-
-    if (!amountValid || !termValid || !rateValid || !typeValid) {
-        return;
-    }
+if (!validateForm()) {
+    return;
+}
 
     const amount = Number(toEnglishDigits(mortgageAmount.value));
     const years = Number(toEnglishDigits(mortgageTerm.value));
