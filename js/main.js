@@ -100,7 +100,7 @@ let currentLanguage = "en";
 
 
 
-
+//توی کد قبلی ویرگول اگه برای درصد توی فارسی میزاشتیم به حالت انگلیسی یعنی نقطع تغییرش میداد بجاش خط ۱۱۳ رو گذاشتم که کاری میکنه تو فارسی هم نقظع هم ویرگول رو بپزیرع
 function toEnglishDigits(value) {
 
     return String(value)
@@ -110,9 +110,7 @@ function toEnglishDigits(value) {
         .replace(/[٠-٩]/g, function(digit) {
             return "٠١٢٣٤٥٦٧٨٩".indexOf(digit);
         })
-        .replace(/[٫٬]/g, function(separator) {
-            return separator === "٫" ? "." : "";
-        });
+        .replace(/٫/g, ".");
 
 }
 
@@ -155,24 +153,8 @@ mortgageTerm.addEventListener("input", function() {
 
 
 
-
+//تو حالت قبل حتی اگه کاربر ۱/۳ رو بیست میکرد کد تبدیلش میکرد به 1.3 یعنی هر چیز غیر معمول رو قبل نپشوشتن حدف میکرد. الان هرچیز غیر معمول رو ارور برمیگردونه
 interestRate.addEventListener("input", function() {
-
-    let value = toEnglishDigits(this.value);
-
-    value = value.replace(/[^\d.]/g, "");
-
-    const parts = value.split(".");
-
-    if (parts.length > 2) {
-        value = parts[0] + "." + parts.slice(1).join("");
-    }
-
-    if (currentLanguage === "fa") {
-        value = toPersianDigits(value);
-    }
-
-    this.value = value;
 
     validateField(interestRate, rateError, getRateError);
     resetResultsOnInput();
