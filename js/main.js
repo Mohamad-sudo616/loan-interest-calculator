@@ -22,7 +22,7 @@ const GBP_TO_RIAL = 3787000;
 const MAX_AMOUNT_GBP = 1000000;
 
 
-//ایده تغییر زبان با راهنمای هوش مصنوعی
+//ایده تغییر زبان با راهنمای هوش مصنوعی.
 const translations = {
 
     en: {
