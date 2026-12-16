@@ -114,13 +114,8 @@ function toEnglishDigits(value) {
 
 }
 
-function toPersianDigits(value) {
 
-    return String(value).replace(/\d/g, function(digit) {
-        return "۰۱۲۳۴۵۶۷۸۹"[Number(digit)];
-    });
 
-}
 
 function formatMoney(value) {
 
